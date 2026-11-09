@@ -12,6 +12,7 @@ from collections.abc import Iterator
 import pytest
 
 from deadlock_sdk import RANK_NAMES, Deadlock
+from deadlock_sdk.models import LeaderboardRow
 
 pytestmark = pytest.mark.contract
 
@@ -50,8 +51,30 @@ def test_matchups(live: Deadlock) -> None:
     assert len(live.heroes.synergies(hero["id"], min_unix_timestamp=last_week())) > 10
 
 
+def filled_leaderboard(live: Deadlock, region: str, limit: int) -> list[LeaderboardRow]:
+    """The current board, or the newest past season's while a fresh season has no entries yet."""
+    board = live.leaderboard.get(region, limit=limit)
+    if board:
+        return board
+    seasons = live.api.get("/v1/assets/ranked-seasons")
+    ids = sorted(
+        {
+            lid
+            for s in seasons
+            for i in s.get("intervals") or []
+            if (lid := i.get("leaderboard_id")) is not None
+        },
+        reverse=True,
+    )
+    for leaderboard_id in ids:
+        board = live.leaderboard.get(region, limit=limit, leaderboard_id=leaderboard_id)
+        if board:
+            return board
+    pytest.fail(f"no {region} leaderboard has entries")
+
+
 def test_players_and_scoreboard(live: Deadlock) -> None:
-    board = live.leaderboard.get("eu", limit=20)
+    board = filled_leaderboard(live, "eu", limit=20)
     assert len(board) == 20
     assert board[0].rank == 1
     # A real public player from the leaderboard instead of a hardcoded id.

@@ -16,7 +16,12 @@ import httpx
 from . import _logic as logic
 from ._aio import gather, optional
 from ._cache import DEFAULT_TTL, CacheResource, CacheStore, MemoryCache, resource_for
-from ._generated.api import RESPONSE_KIND, AsyncTypedGetMixin
+from ._generated.api import (
+    RESPONSE_KIND,
+    AsyncTypedGetMixin,
+    LeaderboardGetQuery,
+    LeaderboardHeroGetQuery,
+)
 from ._generated.schemas import (
     AccountRank,
     ActiveMatch,
@@ -523,21 +528,35 @@ class AsyncLeaderboard(_Resource):
         *,
         hero: int | str | None = None,
         limit: int | None = None,
+        leaderboard_id: int | None = None,
         options: CallOptions | None = None,
     ) -> list[LeaderboardRow]:
-        """A region's leaderboard (``"eu"``, ``"na"``, ``"Europe"``, ...), optionally for one hero."""
+        """A region's leaderboard (``"eu"``, ``"na"``, ``"Europe"``, ...), optionally for one hero.
+
+        ``leaderboard_id`` picks a ranked season's board (see ``/v1/assets/ranked-seasons``);
+        by default the API returns the current one, which is empty right after a season starts.
+        """
         r = normalize_region(region)
         if hero is None:
+            query: LeaderboardGetQuery | None = (
+                {"leaderboard_id": leaderboard_id} if leaderboard_id is not None else None
+            )
             board, heroes = await gather(
-                self._c.api.get("/v1/leaderboard/{region}", path_params={"region": r}, options=options),
+                self._c.api.get(
+                    "/v1/leaderboard/{region}", path_params={"region": r}, query=query, options=options
+                ),
                 self._c.heroes.list(only_active=False, options=options),
             )
         else:
             target = await self._c.heroes.require(hero, options)
+            hero_query: LeaderboardHeroGetQuery | None = (
+                {"leaderboard_id": leaderboard_id} if leaderboard_id is not None else None
+            )
             board, heroes = await gather(
                 self._c.api.get(
                     "/v1/leaderboard/{region}/{hero_id}",
                     path_params={"region": r, "hero_id": target["id"]},
+                    query=hero_query,
                     options=options,
                 ),
                 self._c.heroes.list(only_active=False, options=options),
