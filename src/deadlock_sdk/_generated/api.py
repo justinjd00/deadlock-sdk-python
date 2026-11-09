@@ -14,7 +14,7 @@ if TYPE_CHECKING:
     from .._options import CallOptions
 
 
-GetPath: TypeAlias = Literal["/v1/analytics/ability-max-first-stats", "/v1/analytics/ability-order-stats", "/v1/analytics/ability-order-tree", "/v1/analytics/badge-distribution", "/v1/analytics/buff-stats", "/v1/analytics/build-item-stats", "/v1/analytics/game-stats", "/v1/analytics/hero-ban-stats", "/v1/analytics/hero-build-stats/{hero_id}", "/v1/analytics/hero-comb-stats", "/v1/analytics/hero-counter-stats", "/v1/analytics/hero-stats", "/v1/analytics/hero-swap-stats", "/v1/analytics/hero-synergy-stats", "/v1/analytics/item-flow-stats", "/v1/analytics/item-permutation-stats", "/v1/analytics/item-stats", "/v1/analytics/kill-death-stats", "/v1/analytics/lane-matchup-stats", "/v1/analytics/lane-soul-curve", "/v1/analytics/player-performance-curve", "/v1/analytics/player-stats/metrics", "/v1/analytics/scoreboards/heroes", "/v1/analytics/scoreboards/players", "/v1/assets/accolades", "/v1/assets/accolades/by-name/{name}", "/v1/assets/accolades/{accolade_id}", "/v1/assets/build-tags", "/v1/assets/build-tags/by-name/{name}", "/v1/assets/build-tags/{build_tag_id}", "/v1/assets/client-versions", "/v1/assets/colors", "/v1/assets/convars", "/v1/assets/convars/{name}", "/v1/assets/fonts", "/v1/assets/generic-data", "/v1/assets/heroes", "/v1/assets/heroes/by-name/{name}", "/v1/assets/heroes/{hero_id}", "/v1/assets/icons", "/v1/assets/images", "/v1/assets/items", "/v1/assets/items/by-hero-id/{id}", "/v1/assets/items/by-slot-type/{slot_type}", "/v1/assets/items/by-type/{type}", "/v1/assets/items/{id_or_class_name}", "/v1/assets/loot-tables", "/v1/assets/map", "/v1/assets/misc-entities", "/v1/assets/misc-entities/{id_or_classname}", "/v1/assets/models", "/v1/assets/modifiers", "/v1/assets/modifiers/{id_or_classname}", "/v1/assets/npc-units", "/v1/assets/npc-units/{id_or_classname}", "/v1/assets/ranked-seasons", "/v1/assets/ranks", "/v1/assets/ranks/{tier}", "/v1/assets/ranks/{tier}/{subrank}/image", "/v1/assets/sounds", "/v1/assets/steam-info", "/v1/assets/steam-info/all", "/v1/builds", "/v1/builds/by-author/{account_id}", "/v1/builds/{hero_id}/{build_id}", "/v1/commands/resolve", "/v1/commands/variables/available", "/v1/commands/variables/resolve", "/v1/commands/widgets/versions", "/v1/crosshair/code/image", "/v1/crosshair/code/settings", "/v1/crosshair/settings/code", "/v1/crosshair/settings/image", "/v1/graphql", "/v1/info", "/v1/info/health", "/v1/leaderboard/{region}", "/v1/leaderboard/{region}/raw", "/v1/leaderboard/{region}/{hero_id}", "/v1/leaderboard/{region}/{hero_id}/raw", "/v1/matches/active", "/v1/matches/active/raw", "/v1/matches/custom/{party_id}/match-id", "/v1/matches/demo/live/query", "/v1/matches/demo/query/{job_id}", "/v1/matches/demo/schema", "/v1/matches/live/urls", "/v1/matches/metadata", "/v1/matches/recently-fetched", "/v1/matches/{match_id}/live/url", "/v1/matches/{match_id}/metadata", "/v1/matches/{match_id}/metadata/raw", "/v1/matches/{match_id}/salts", "/v1/patches", "/v1/patches/big-days", "/v1/patron/steam-accounts", "/v1/patron/steam-accounts/{account_id}/bot-friend", "/v1/players/hero-stats", "/v1/players/mmr", "/v1/players/mmr/distribution", "/v1/players/mmr/distribution/{hero_id}", "/v1/players/mmr/{hero_id}", "/v1/players/rank", "/v1/players/rank-predict/image", "/v1/players/rank/distribution", "/v1/players/rank/image", "/v1/players/steam", "/v1/players/steam-search", "/v1/players/{account_id}/enemy-stats", "/v1/players/{account_id}/ingest-status", "/v1/players/{account_id}/match-history", "/v1/players/{account_id}/mate-stats", "/v1/players/{account_id}/mmr-history", "/v1/players/{account_id}/mmr-history/{hero_id}", "/v1/players/{account_id}/rank", "/v1/players/{account_id}/rank-predict", "/v1/players/{account_id}/rank-predict/image", "/v1/players/{account_id}/rank/image", "/v1/sql", "/v1/sql/tables", "/v1/sql/tables/{table}/schema", "/v2/patches"]
+GetPath: TypeAlias = Literal["/v1/analytics/ability-max-first-stats", "/v1/analytics/ability-order-stats", "/v1/analytics/ability-order-tree", "/v1/analytics/badge-distribution", "/v1/analytics/buff-stats", "/v1/analytics/build-item-stats", "/v1/analytics/game-stats", "/v1/analytics/hero-ban-stats", "/v1/analytics/hero-build-stats/{hero_id}", "/v1/analytics/hero-comb-stats", "/v1/analytics/hero-counter-stats", "/v1/analytics/hero-stats", "/v1/analytics/hero-swap-stats", "/v1/analytics/hero-synergy-stats", "/v1/analytics/item-flow-stats", "/v1/analytics/item-permutation-stats", "/v1/analytics/item-stats", "/v1/analytics/kill-death-stats", "/v1/analytics/lane-matchup-stats", "/v1/analytics/lane-soul-curve", "/v1/analytics/player-performance-curve", "/v1/analytics/player-stats/metrics", "/v1/analytics/scoreboards/heroes", "/v1/analytics/scoreboards/players", "/v1/assets/accolades", "/v1/assets/accolades/by-name/{name}", "/v1/assets/accolades/{accolade_id}", "/v1/assets/build-tags", "/v1/assets/build-tags/by-name/{name}", "/v1/assets/build-tags/{build_tag_id}", "/v1/assets/client-versions", "/v1/assets/colors", "/v1/assets/convars", "/v1/assets/convars/{name}", "/v1/assets/fonts", "/v1/assets/generic-data", "/v1/assets/heroes", "/v1/assets/heroes/by-name/{name}", "/v1/assets/heroes/{hero_id}", "/v1/assets/icons", "/v1/assets/images", "/v1/assets/items", "/v1/assets/items/by-hero-id/{id}", "/v1/assets/items/by-slot-type/{slot_type}", "/v1/assets/items/by-type/{type}", "/v1/assets/items/{id_or_class_name}", "/v1/assets/map", "/v1/assets/misc-entities", "/v1/assets/misc-entities/{id_or_classname}", "/v1/assets/models", "/v1/assets/modifiers", "/v1/assets/modifiers/{id_or_classname}", "/v1/assets/npc-units", "/v1/assets/npc-units/{id_or_classname}", "/v1/assets/ranked-seasons", "/v1/assets/ranks", "/v1/assets/ranks/{tier}", "/v1/assets/ranks/{tier}/{subrank}/image", "/v1/assets/sounds", "/v1/assets/steam-info", "/v1/assets/steam-info/all", "/v1/builds", "/v1/builds/by-author/{account_id}", "/v1/builds/{hero_id}/{build_id}", "/v1/commands/resolve", "/v1/commands/variables/available", "/v1/commands/variables/resolve", "/v1/commands/widgets/versions", "/v1/crosshair/code/image", "/v1/crosshair/code/settings", "/v1/crosshair/settings/code", "/v1/crosshair/settings/image", "/v1/graphql", "/v1/info", "/v1/info/health", "/v1/leaderboard/{region}", "/v1/leaderboard/{region}/raw", "/v1/leaderboard/{region}/{hero_id}", "/v1/leaderboard/{region}/{hero_id}/raw", "/v1/matches/active", "/v1/matches/active/raw", "/v1/matches/custom/{party_id}/match-id", "/v1/matches/demo/live/query", "/v1/matches/demo/query/{job_id}", "/v1/matches/demo/schema", "/v1/matches/live/urls", "/v1/matches/metadata", "/v1/matches/recently-fetched", "/v1/matches/{match_id}/live/url", "/v1/matches/{match_id}/metadata", "/v1/matches/{match_id}/metadata/raw", "/v1/matches/{match_id}/salts", "/v1/patches", "/v1/patches/big-days", "/v1/patron/steam-accounts", "/v1/patron/steam-accounts/{account_id}/bot-friend", "/v1/players/hero-stats", "/v1/players/rank", "/v1/players/rank/distribution", "/v1/players/rank/image", "/v1/players/steam", "/v1/players/steam-search", "/v1/players/{account_id}/enemy-stats", "/v1/players/{account_id}/ingest-status", "/v1/players/{account_id}/match-history", "/v1/players/{account_id}/mate-stats", "/v1/players/{account_id}/rank", "/v1/players/{account_id}/rank/image", "/v1/sql", "/v1/sql/tables", "/v1/sql/tables/{table}/schema", "/v2/patches"]
 
 RESPONSE_KIND: dict[str, str] = {
     "/v1/assets/ranks/{tier}/{subrank}/image": "bytes",
@@ -27,9 +27,7 @@ RESPONSE_KIND: dict[str, str] = {
     "/v1/matches/active/raw": "bytes",
     "/v1/matches/demo/live/query": "text",
     "/v1/matches/{match_id}/metadata/raw": "bytes",
-    "/v1/players/rank-predict/image": "bytes",
     "/v1/players/rank/image": "bytes",
-    "/v1/players/{account_id}/rank-predict/image": "bytes",
     "/v1/players/{account_id}/rank/image": "bytes",
     "/v1/sql": "text",
 }
@@ -651,7 +649,7 @@ class ItemPermutationStatsGetQuery(TypedDict):
 
 
 class ItemStatsGetQuery(TypedDict):
-    bucket: NotRequired[Literal["no_bucket", "hero", "team", "start_time_hour", "start_time_day", "start_time_week", "start_time_month", "game_time_min", "game_time_normalized_percentage", "net_worth_by_1000", "net_worth_by_2000", "net_worth_by_3000", "net_worth_by_5000", "net_worth_by_10000"]]
+    bucket: NotRequired[Literal["no_bucket", "hero", "team", "enemy_hero", "start_time_hour", "start_time_day", "start_time_week", "start_time_month", "game_time_min", "game_time_normalized_percentage", "net_worth_by_1000", "net_worth_by_2000", "net_worth_by_3000", "net_worth_by_5000", "net_worth_by_10000"]]
     """Bucket allows you to group the stats by a specific field."""
     game_mode: NotRequired[Literal["normal", "street_brawl", "explore_n_y_c", "internal", "internal02"] | None]
     """Filter matches based on their game mode. Valid values: `normal`, `street_brawl`. **Default:** `normal`."""
@@ -704,7 +702,7 @@ class ItemStatsGetQuery(TypedDict):
     min_matches: NotRequired[int | None]
     """The minimum number of matches played for an item to be included in the response."""
     max_matches: NotRequired[int | None]
-    """The maximum number of matches played for a hero combination to be included in the response."""
+    """The maximum number of matches played for an item to be included in the response."""
     account_id: NotRequired[int | None]
     """Filter for matches with a specific player account ID."""
     account_ids: NotRequired[list[int] | None]
@@ -902,6 +900,8 @@ class PlayerPerformanceCurveGetQuery(TypedDict):
 
 
 class PlayerStatsMetricsGetQuery(TypedDict):
+    bucket: NotRequired[Literal["no_bucket", "hero"]]
+    """Bucket allows you to group the stats by a specific field."""
     hero_ids: NotRequired[str | None]
     """Filter matches based on the hero IDs. See more: <https://api.deadlock-api.com/v1/assets/heroes>"""
     game_mode: NotRequired[Literal["normal", "street_brawl", "explore_n_y_c", "internal", "internal02"] | None]
@@ -997,7 +997,7 @@ class PlayerScoreboardGetQuery(TypedDict):
     min_matches: NotRequired[int | None]
     """The minimum number of matches played for a player to be included in the scoreboard."""
     max_matches: NotRequired[int | None]
-    """The maximum number of matches played for a hero combination to be included in the response."""
+    """The maximum number of matches played for a player to be included in the scoreboard."""
     min_unix_timestamp: NotRequired[int | None]
     """Filter matches based on their start time (Unix timestamp)."""
     max_unix_timestamp: NotRequired[int | None]
@@ -1199,11 +1199,6 @@ class GetItemGetPath(TypedDict):
 class GetItemGetQuery(TypedDict):
     language: NotRequired[Literal["brazilian", "bulgarian", "czech", "danish", "dutch", "english", "finnish", "french", "german", "greek", "hungarian", "indonesian", "italian", "japanese", "koreana", "latam", "norwegian", "polish", "portuguese", "romanian", "russian", "schinese", "spanish", "swedish", "tchinese", "thai", "turkish", "ukrainian", "vietnamese"] | None]
     """Language code. Defaults to `english`."""
-    client_version: NotRequired[int | None]
-    """Client/game version (e.g. `6518`). Defaults to the latest known version."""
-
-
-class ListLootTablesGetQuery(TypedDict):
     client_version: NotRequired[int | None]
     """Client/game version (e.g. `6518`). Defaults to the latest known version."""
 
@@ -1685,82 +1680,9 @@ class PlayerHeroStatsGetQuery(TypedDict):
     """Filter matches based on their ID."""
 
 
-class MmrGetQuery(TypedDict):
-    account_ids: list[int]
-    """Comma separated list of account ids, in `SteamID3` or `SteamID64` format."""
-    max_match_id: NotRequired[int | None]
-    """Filter matches based on their ID."""
-
-
-class MmrDistributionGetQuery(TypedDict):
-    min_unix_timestamp: NotRequired[int | None]
-    """Filter matches based on their start time (Unix timestamp). **Default:** 30 days ago."""
-    max_unix_timestamp: NotRequired[int | None]
-    """Filter matches based on their start time (Unix timestamp)."""
-    min_duration_s: NotRequired[int | None]
-    """Filter matches based on their duration in seconds (up to 7000s)."""
-    max_duration_s: NotRequired[int | None]
-    """Filter matches based on their duration in seconds (up to 7000s)."""
-    is_high_skill_range_parties: NotRequired[bool | None]
-    """Filter matches based on whether they are in the high skill range."""
-    is_low_pri_pool: NotRequired[bool | None]
-    """Filter matches based on whether they are in the low priority pool."""
-    is_new_player_pool: NotRequired[bool | None]
-    """Filter matches based on whether they are in the new player pool."""
-    min_match_id: NotRequired[int | None]
-    """Filter matches based on their ID."""
-    max_match_id: NotRequired[int | None]
-    """Filter matches based on their ID."""
-
-
-class HeroMmrDistributionGetPath(TypedDict):
-    hero_id: int
-    """The hero ID to fetch the MMR history for. See more: <https://api.deadlock-api.com/v1/assets/heroes>"""
-
-
-class HeroMmrDistributionGetQuery(TypedDict):
-    min_unix_timestamp: NotRequired[int | None]
-    """Filter matches based on their start time (Unix timestamp). **Default:** 30 days ago."""
-    max_unix_timestamp: NotRequired[int | None]
-    """Filter matches based on their start time (Unix timestamp)."""
-    min_duration_s: NotRequired[int | None]
-    """Filter matches based on their duration in seconds (up to 7000s)."""
-    max_duration_s: NotRequired[int | None]
-    """Filter matches based on their duration in seconds (up to 7000s)."""
-    is_high_skill_range_parties: NotRequired[bool | None]
-    """Filter matches based on whether they are in the high skill range."""
-    is_low_pri_pool: NotRequired[bool | None]
-    """Filter matches based on whether they are in the low priority pool."""
-    is_new_player_pool: NotRequired[bool | None]
-    """Filter matches based on whether they are in the new player pool."""
-    min_match_id: NotRequired[int | None]
-    """Filter matches based on their ID."""
-    max_match_id: NotRequired[int | None]
-    """Filter matches based on their ID."""
-
-
-class HeroMmrGetPath(TypedDict):
-    hero_id: int
-    """The hero ID to fetch the MMR history for. See more: <https://api.deadlock-api.com/v1/assets/heroes>"""
-
-
-class HeroMmrGetQuery(TypedDict):
-    account_ids: list[int]
-    """Comma separated list of account ids, in `SteamID3` or `SteamID64` format."""
-    max_match_id: NotRequired[int | None]
-    """Filter matches based on their ID."""
-
-
 class RankBatchGetQuery(TypedDict):
     account_ids: list[int]
     """Comma separated list of account ids, in `SteamID3` or `SteamID64` format."""
-
-
-class RankPredictAvgImageGetQuery(TypedDict):
-    account_ids: list[int]
-    """Comma-separated list of account IDs (max 12)."""
-    format: NotRequired[Literal["png", "webp"]]
-    """Image format. Defaults to `png`. Supported: `png`, `webp`."""
 
 
 class RankDistributionGetQuery(TypedDict):
@@ -1880,36 +1802,9 @@ class MateStatsGetQuery(TypedDict):
     """Filter based on whether the mates were on the same party. Two players are considered to be in the same party if they were on the same team and are Steam friends as of the match start time (per the `steam_profiles` friends list)."""
 
 
-class MmrHistoryGetPath(TypedDict):
-    account_id: int
-    """The players `SteamID3`"""
-
-
-class HeroMmrHistoryGetPath(TypedDict):
-    account_id: int
-    """The players `SteamID3`"""
-    hero_id: int
-    """The hero ID to fetch the MMR history for. See more: <https://api.deadlock-api.com/v1/assets/heroes>"""
-
-
 class RankGetPath(TypedDict):
     account_id: int
     """The players `SteamID3`"""
-
-
-class RankPredictGetPath(TypedDict):
-    account_id: int
-    """The players `SteamID3`"""
-
-
-class RankPredictImageGetPath(TypedDict):
-    account_id: int
-    """The players `SteamID3`"""
-
-
-class RankPredictImageGetQuery(TypedDict):
-    format: NotRequired[Literal["png", "webp"]]
-    """Image format. Defaults to `png`. Supported: `png`, `webp`."""
 
 
 class RankImageGetPath(TypedDict):
@@ -2022,7 +1917,7 @@ class TypedGetMixin:
         """Player Performance Curve"""
 
     @overload
-    def get(self, path: Literal["/v1/analytics/player-stats/metrics"], *, query: PlayerStatsMetricsGetQuery | None = None, options: CallOptions | None = None) -> HashMap:
+    def get(self, path: Literal["/v1/analytics/player-stats/metrics"], *, query: PlayerStatsMetricsGetQuery | None = None, options: CallOptions | None = None) -> PlayerStatsMetricsResponse:
         """Player Stats Metrics"""
 
     @overload
@@ -2120,10 +2015,6 @@ class TypedGetMixin:
     @overload
     def get(self, path: Literal["/v1/assets/items/{id_or_class_name}"], *, path_params: GetItemGetPath, query: GetItemGetQuery | None = None, options: CallOptions | None = None) -> Item:
         """Get Item"""
-
-    @overload
-    def get(self, path: Literal["/v1/assets/loot-tables"], *, query: ListLootTablesGetQuery | None = None, options: CallOptions | None = None) -> dict[str, LootTable]:
-        """List Loot Tables"""
 
     @overload
     def get(self, path: Literal["/v1/assets/map"], *, query: GetMapGetQuery | None = None, options: CallOptions | None = None) -> MapData:
@@ -2330,28 +2221,8 @@ class TypedGetMixin:
         """Hero Stats"""
 
     @overload
-    def get(self, path: Literal["/v1/players/mmr"], *, query: MmrGetQuery, options: CallOptions | None = None) -> list[MMRHistory]:
-        """Batch MMR (Deprecated)"""
-
-    @overload
-    def get(self, path: Literal["/v1/players/mmr/distribution"], *, query: MmrDistributionGetQuery | None = None, options: CallOptions | None = None) -> list[DistributionEntry]:
-        """MMR Distribution (Deprecated)"""
-
-    @overload
-    def get(self, path: Literal["/v1/players/mmr/distribution/{hero_id}"], *, path_params: HeroMmrDistributionGetPath, query: HeroMmrDistributionGetQuery | None = None, options: CallOptions | None = None) -> list[DistributionEntry]:
-        """Hero MMR Distribution (Deprecated)"""
-
-    @overload
-    def get(self, path: Literal["/v1/players/mmr/{hero_id}"], *, path_params: HeroMmrGetPath, query: HeroMmrGetQuery, options: CallOptions | None = None) -> list[MMRHistory]:
-        """Batch Hero MMR (Deprecated)"""
-
-    @overload
     def get(self, path: Literal["/v1/players/rank"], *, query: RankBatchGetQuery, options: CallOptions | None = None) -> list[AccountRank]:
         """Batch Rank"""
-
-    @overload
-    def get(self, path: Literal["/v1/players/rank-predict/image"], *, query: RankPredictAvgImageGetQuery, options: CallOptions | None = None) -> bytes:
-        """Rank Predict Avg Image (Deprecated)"""
 
     @overload
     def get(self, path: Literal["/v1/players/rank/distribution"], *, query: RankDistributionGetQuery | None = None, options: CallOptions | None = None) -> list[RankDistributionEntry]:
@@ -2386,24 +2257,8 @@ class TypedGetMixin:
         """Mate Stats"""
 
     @overload
-    def get(self, path: Literal["/v1/players/{account_id}/mmr-history"], *, path_params: MmrHistoryGetPath, options: CallOptions | None = None) -> list[MMRHistory]:
-        """MMR History (Deprecated)"""
-
-    @overload
-    def get(self, path: Literal["/v1/players/{account_id}/mmr-history/{hero_id}"], *, path_params: HeroMmrHistoryGetPath, options: CallOptions | None = None) -> list[MMRHistory]:
-        """Hero MMR History (Deprecated)"""
-
-    @overload
     def get(self, path: Literal["/v1/players/{account_id}/rank"], *, path_params: RankGetPath, options: CallOptions | None = None) -> RankResponse:
         """Rank"""
-
-    @overload
-    def get(self, path: Literal["/v1/players/{account_id}/rank-predict"], *, path_params: RankPredictGetPath, options: CallOptions | None = None) -> RankResponse:
-        """Rank Predict (Deprecated)"""
-
-    @overload
-    def get(self, path: Literal["/v1/players/{account_id}/rank-predict/image"], *, path_params: RankPredictImageGetPath, query: RankPredictImageGetQuery | None = None, options: CallOptions | None = None) -> bytes:
-        """Rank Predict Image (Deprecated)"""
 
     @overload
     def get(self, path: Literal["/v1/players/{account_id}/rank/image"], *, path_params: RankImageGetPath, query: RankImageGetQuery | None = None, options: CallOptions | None = None) -> bytes:
@@ -2418,7 +2273,7 @@ class TypedGetMixin:
         """List Tables"""
 
     @overload
-    def get(self, path: Literal["/v1/sql/tables/{table}/schema"], *, path_params: TableSchemaGetPath, options: CallOptions | None = None) -> dict[str, str]:
+    def get(self, path: Literal["/v1/sql/tables/{table}/schema"], *, path_params: TableSchemaGetPath, options: CallOptions | None = None) -> list[TableSchemaRow]:
         """Table Schema"""
 
     @overload
@@ -2520,7 +2375,7 @@ class AsyncTypedGetMixin:
         """Player Performance Curve"""
 
     @overload
-    async def get(self, path: Literal["/v1/analytics/player-stats/metrics"], *, query: PlayerStatsMetricsGetQuery | None = None, options: CallOptions | None = None) -> HashMap:
+    async def get(self, path: Literal["/v1/analytics/player-stats/metrics"], *, query: PlayerStatsMetricsGetQuery | None = None, options: CallOptions | None = None) -> PlayerStatsMetricsResponse:
         """Player Stats Metrics"""
 
     @overload
@@ -2618,10 +2473,6 @@ class AsyncTypedGetMixin:
     @overload
     async def get(self, path: Literal["/v1/assets/items/{id_or_class_name}"], *, path_params: GetItemGetPath, query: GetItemGetQuery | None = None, options: CallOptions | None = None) -> Item:
         """Get Item"""
-
-    @overload
-    async def get(self, path: Literal["/v1/assets/loot-tables"], *, query: ListLootTablesGetQuery | None = None, options: CallOptions | None = None) -> dict[str, LootTable]:
-        """List Loot Tables"""
 
     @overload
     async def get(self, path: Literal["/v1/assets/map"], *, query: GetMapGetQuery | None = None, options: CallOptions | None = None) -> MapData:
@@ -2828,28 +2679,8 @@ class AsyncTypedGetMixin:
         """Hero Stats"""
 
     @overload
-    async def get(self, path: Literal["/v1/players/mmr"], *, query: MmrGetQuery, options: CallOptions | None = None) -> list[MMRHistory]:
-        """Batch MMR (Deprecated)"""
-
-    @overload
-    async def get(self, path: Literal["/v1/players/mmr/distribution"], *, query: MmrDistributionGetQuery | None = None, options: CallOptions | None = None) -> list[DistributionEntry]:
-        """MMR Distribution (Deprecated)"""
-
-    @overload
-    async def get(self, path: Literal["/v1/players/mmr/distribution/{hero_id}"], *, path_params: HeroMmrDistributionGetPath, query: HeroMmrDistributionGetQuery | None = None, options: CallOptions | None = None) -> list[DistributionEntry]:
-        """Hero MMR Distribution (Deprecated)"""
-
-    @overload
-    async def get(self, path: Literal["/v1/players/mmr/{hero_id}"], *, path_params: HeroMmrGetPath, query: HeroMmrGetQuery, options: CallOptions | None = None) -> list[MMRHistory]:
-        """Batch Hero MMR (Deprecated)"""
-
-    @overload
     async def get(self, path: Literal["/v1/players/rank"], *, query: RankBatchGetQuery, options: CallOptions | None = None) -> list[AccountRank]:
         """Batch Rank"""
-
-    @overload
-    async def get(self, path: Literal["/v1/players/rank-predict/image"], *, query: RankPredictAvgImageGetQuery, options: CallOptions | None = None) -> bytes:
-        """Rank Predict Avg Image (Deprecated)"""
 
     @overload
     async def get(self, path: Literal["/v1/players/rank/distribution"], *, query: RankDistributionGetQuery | None = None, options: CallOptions | None = None) -> list[RankDistributionEntry]:
@@ -2884,24 +2715,8 @@ class AsyncTypedGetMixin:
         """Mate Stats"""
 
     @overload
-    async def get(self, path: Literal["/v1/players/{account_id}/mmr-history"], *, path_params: MmrHistoryGetPath, options: CallOptions | None = None) -> list[MMRHistory]:
-        """MMR History (Deprecated)"""
-
-    @overload
-    async def get(self, path: Literal["/v1/players/{account_id}/mmr-history/{hero_id}"], *, path_params: HeroMmrHistoryGetPath, options: CallOptions | None = None) -> list[MMRHistory]:
-        """Hero MMR History (Deprecated)"""
-
-    @overload
     async def get(self, path: Literal["/v1/players/{account_id}/rank"], *, path_params: RankGetPath, options: CallOptions | None = None) -> RankResponse:
         """Rank"""
-
-    @overload
-    async def get(self, path: Literal["/v1/players/{account_id}/rank-predict"], *, path_params: RankPredictGetPath, options: CallOptions | None = None) -> RankResponse:
-        """Rank Predict (Deprecated)"""
-
-    @overload
-    async def get(self, path: Literal["/v1/players/{account_id}/rank-predict/image"], *, path_params: RankPredictImageGetPath, query: RankPredictImageGetQuery | None = None, options: CallOptions | None = None) -> bytes:
-        """Rank Predict Image (Deprecated)"""
 
     @overload
     async def get(self, path: Literal["/v1/players/{account_id}/rank/image"], *, path_params: RankImageGetPath, query: RankImageGetQuery | None = None, options: CallOptions | None = None) -> bytes:
@@ -2916,7 +2731,7 @@ class AsyncTypedGetMixin:
         """List Tables"""
 
     @overload
-    async def get(self, path: Literal["/v1/sql/tables/{table}/schema"], *, path_params: TableSchemaGetPath, options: CallOptions | None = None) -> dict[str, str]:
+    async def get(self, path: Literal["/v1/sql/tables/{table}/schema"], *, path_params: TableSchemaGetPath, options: CallOptions | None = None) -> list[TableSchemaRow]:
         """Table Schema"""
 
     @overload

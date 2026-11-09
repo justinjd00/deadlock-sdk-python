@@ -69,7 +69,6 @@ __all__ = [
     "DemoQueryStatusResponse",
     "DemoSchemaResponse",
     "DependantAbilities",
-    "DistributionEntry",
     "DraftBucket",
     "DraftBuckets",
     "EnemyStats",
@@ -83,7 +82,6 @@ __all__ = [
     "GenericData",
     "GetCustomMatchIdResponse",
     "GlitchSettings",
-    "HashMap",
     "HashMap_HeroItemType_String",
     "HashMap_ItemSlotType_ItemSlotInfo",
     "HashMap_ItemSlotType_Vec_MapModCostBonus",
@@ -144,9 +142,6 @@ __all__ = [
     "LeaderboardEntry",
     "ListSteamAccountsResponse",
     "LiveUrl",
-    "LootEntry",
-    "LootTable",
-    "MMRHistory",
     "MapData",
     "MapDistrict",
     "MapEntities",
@@ -156,6 +151,7 @@ __all__ = [
     "MatchSaltsResponse",
     "MatchSpectateResponse",
     "MateStats",
+    "MetricValues",
     "MiniMapOffsets",
     "MiscEntity",
     "Modifier",
@@ -164,6 +160,7 @@ __all__ = [
     "NeutralCampKind",
     "NewPlayerMetrics",
     "NpcUnit",
+    "NpcWeaponInfo",
     "ObjectiveParams",
     "ObjectivePosition",
     "OutcomeToWeights",
@@ -175,9 +172,13 @@ __all__ = [
     "PlayerEntry",
     "PlayerMatchHistoryEntry",
     "PlayerPerformanceCurvePoint",
+    "PlayerStatsMetrics",
+    "PlayerStatsMetricsBucket",
+    "PlayerStatsMetricsResponse",
     "Rank",
     "RankDistributionEntry",
     "RankImages",
+    "RankInfo",
     "RankResponse",
     "RankedSeason",
     "RawAbilityUpgrade",
@@ -218,6 +219,7 @@ __all__ = [
     "SteamNews",
     "SteamProfile",
     "StreetBrawl",
+    "StringOrNumber",
     "Subclass_BulletResistModifier",
     "Subclass_EmpoweredModifierLevel",
     "Subclass_IntrinsicModifiers",
@@ -228,6 +230,7 @@ __all__ = [
     "Subclass_RangedArmorModifier",
     "Subclass_TrooperDamageReduction",
     "TableSchemaResponse",
+    "TableSchemaRow",
     "TableSize",
     "TeamModels",
     "TooltipDetailsBlock",
@@ -265,6 +268,7 @@ class Ability(TypedDict):
     class_name: str
     dependant_abilities: NotRequired[list[str] | None]
     dependent_abilities: NotRequired[dict[str, DependantAbilities] | None]
+    """Abilities this one depends on. Entries whose ability has no data are left out."""
     description: AbilityDescription
     grant_ammo_on_cast: NotRequired[bool | None]
     hero: NotRequired[int | None]
@@ -276,7 +280,6 @@ class Ability(TypedDict):
     properties: NotRequired[dict[str, ItemProperty] | None]
     start_trained: NotRequired[bool | None]
     tooltip_details: NotRequired[AbilityTooltipDetails | None]
-    type: ItemType
     update_time: NotRequired[int | None]
     upgrades: NotRequired[list[RawAbilityUpgrade] | None]
     videos: NotRequired[AbilityVideos | None]
@@ -355,7 +358,7 @@ class ActiveMatch(TypedDict):
     winning_team_parsed: NotRequired[ActiveMatchTeam | None]
 
 
-ActiveMatchGameMode: TypeAlias = "Literal[\"KECitadelGameModeInvalid\", \"KECitadelGameModeNormal\", \"KECitadelGameMode1v1Test\", \"KECitadelGameModeSandbox\", \"KECitadelGameModeStreetBrawl\"]"
+ActiveMatchGameMode: TypeAlias = "Literal[\"KECitadelGameModeInvalid\", \"KECitadelGameModeNormal\", \"KECitadelGameMode1v1Test\", \"KECitadelGameModeSandbox\", \"KECitadelGameModeStreetBrawl\", \"KECitadelGameModeExploreNyc\", \"KECitadelGameModeInternal\", \"KECitadelGameModeInternal02\"]"
 
 
 ActiveMatchMode: TypeAlias = "Literal[\"Invalid\", \"Unranked\", \"PrivateLobby\", \"CoopBot\", \"Ranked\", \"ServerTest\", \"Tutorial\", \"HeroLabs\", \"NewPlayerPlacement\"]"
@@ -694,7 +697,7 @@ class ColumnSchema(TypedDict):
 
 
 class Convar(TypedDict):
-    default: dict[str, Any]
+    default: Any
     """Default value, typed by `type`: a bool, number or string, `[r, g, b, a]` for `color`, and an array of floats for vectors / `qangle`."""
     description: NotRequired[str | None]
     """Help text shown by the in-game console."""
@@ -841,11 +844,6 @@ class DependantAbilities(TypedDict):
     flags: NotRequired[list[str] | None]
 
 
-class DistributionEntry(TypedDict):
-    players: int
-    rank: int
-
-
 class DraftBucket(TypedDict):
     good: NotRequired[float | None]
     normal: NotRequired[float | None]
@@ -976,23 +974,6 @@ class GlitchSettings(TypedDict):
     white_noise_strength: float
 
 
-class HashMapValue(TypedDict):
-    avg: float
-    percentile1: float
-    percentile10: float
-    percentile25: float
-    percentile5: float
-    percentile50: float
-    percentile75: float
-    percentile90: float
-    percentile95: float
-    percentile99: float
-    std: float
-
-
-HashMap: TypeAlias = "dict[str, HashMapValue]"
-
-
 HashMap_HeroItemType_String: TypeAlias = "dict[str, str]"
 
 
@@ -1109,7 +1090,7 @@ class HeroBanStats(TypedDict):
     hero_id: int
     """The ID of the banned hero. See more: <https://api.deadlock-api.com/v1/assets/heroes>"""
     matches: int
-    """The number of matches with ban data in this bucket. A hero's ban rate is `bans / matches`; a ranked match has 3 bans and an unranked match 2, so the bans of all heroes do not divide into matches by a fixed count."""
+    """The number of matches with ban data in this bucket. A hero's ban rate is `bans / matches`; a ranked match has 4 bans (3 before Beta Season 2) and an unranked match 2, so the bans of all heroes do not divide into matches by a fixed count."""
 
 
 class HeroBuildStats(TypedDict):
@@ -1436,7 +1417,7 @@ class IngestStatusResponse(TypedDict):
     """The window, in days, an upload must fall in to count."""
 
 
-Item: TypeAlias = "Ability | Weapon | Upgrade"
+Item: TypeAlias = "dict[str, Any]"
 
 
 class ItemDraftRound(TypedDict):
@@ -1554,10 +1535,9 @@ class ItemProperty(TypedDict):
     required_upgrade_bits: NotRequired[list[str] | None]
     """Raw `ABILITY_UPGRADE_BIT_*` flags the ability needs for this property to apply (e.g. `ABILITY_UPGRADE_BIT_TRAINED`, `ABILITY_UPGRADE_BIT_4`)."""
     scale_function: NotRequired[RawItemPropertyScaleFunctionSubclass | None]
-    street_brawl_value: NotRequired[str | None]
+    street_brawl_value: NotRequired[StringOrNumber | None]
     usage_flags: NotRequired[list[StatsUsageFlag] | None]
-    value: NotRequired[str | None]
-    """Raw JSON value preserves the source distinction between numeric and stringly-typed bonuses (`"14.5"` vs `14.5`)."""
+    value: NotRequired[StringOrNumber | None]
 
 
 ItemSlotType: TypeAlias = "Literal[\"weapon\", \"spirit\", \"vitality\"]"
@@ -1709,6 +1689,8 @@ class LastRankedMatch(TypedDict):
     """Rank progress the player entered the match with."""
     player_rank_initial_win_streak: NotRequired[int | None]
     """Win streak the player entered the match with."""
+    rank_interval: NotRequired[int | None]
+    """Ranked interval the match counted for, which sets the scale of the flat progress. See <https://api.deadlock-api.com/v1/assets/ranked-seasons>. `null` for matches before 2026-11-05 19:00 UTC, which are all interval 1."""
     start_time: int
     """Match start time as a unix timestamp."""
 
@@ -1721,11 +1703,11 @@ class Leaderboard(TypedDict):
 class LeaderboardEntry(TypedDict):
     account_name: NotRequired[str | None]
     """The account name of the player."""
-    possible_account_ids: NotRequired[list[int]]
+    possible_account_ids: list[int]
     """The possible account IDs of the player. **CAVEAT: This is not always correct, as Steam account names are not unique.**"""
     rank: NotRequired[int | None]
     """The rank of the player (tier = first digits, subtier = last digit). See more: <https://api.deadlock-api.com/v1/assets/ranks>"""
-    top_hero_ids: NotRequired[list[int]]
+    top_hero_ids: list[int]
     """The top hero IDs of the player, as the game sends them. Since 2026-07-31 the game leaves them empty for about half of the entries. See more: <https://api.deadlock-api.com/v1/assets/heroes>"""
 
 
@@ -1741,29 +1723,6 @@ class LiveUrl(TypedDict):
     match_id: int
     started_at: NotRequired[int | None]
     updated_at: NotRequired[int | None]
-
-
-class LootEntry(TypedDict):
-    item: str
-
-
-class LootTable(TypedDict):
-    entries: list[LootEntry]
-
-
-class MMRHistory(TypedDict):
-    account_id: int
-    division: int
-    """Extracted from the rank the division (rank // 10)"""
-    division_tier: int
-    """Extracted from the rank the division tier (rank % 10)"""
-    match_id: int
-    player_score: float
-    """Contiguous index of the rank (1-66), derived from `rank`"""
-    rank: int
-    """The Player Rank (tier = first digits, subtier = last digit). See more: <https://api.deadlock-api.com/v1/assets/ranks>"""
-    start_time: int
-    """Start time of the match"""
 
 
 class MapData(TypedDict):
@@ -1880,6 +1839,21 @@ class MateStats(TypedDict):
     matches_played: int
     mate_id: int
     wins: int
+
+
+class MetricValues(TypedDict):
+    """One metric's distribution over single matches. Every value is `null` (NaN) when no matching match has the metric, e.g. `first_permanent_buff_time_s` for matches before build 6712."""
+    avg: float | None
+    percentile1: float | None
+    percentile10: float | None
+    percentile25: float | None
+    percentile5: float | None
+    percentile50: float | None
+    percentile75: float | None
+    percentile90: float | None
+    percentile95: float | None
+    percentile99: float | None
+    std: float | None
 
 
 class MiniMapOffsets(TypedDict):
@@ -2018,7 +1992,7 @@ class NpcUnit(TypedDict):
     backdoor_bullet_resist_modifier: NotRequired[Subclass_BulletResistModifier | None]
     barrack_boss_dps: NotRequired[float | None]
     barrack_guardian_damage_resist_pct: NotRequired[float | None]
-    boss_weapon_info: NotRequired[WeaponInfo | None]
+    boss_weapon_info: NotRequired[NpcWeaponInfo | None]
     bound_abilities: NotRequired[dict[str, str] | None]
     class_name: str
     core_models: NotRequired[TeamModels | None]
@@ -2096,7 +2070,83 @@ class NpcUnit(TypedDict):
     viewer_souls_class: NotRequired[dict[str, str] | None]
     """Distance threshold (as string key) → soul orb class shown to the viewer."""
     walk_speed: NotRequired[float | None]
-    weapon_info: NotRequired[WeaponInfo | None]
+    weapon_info: NotRequired[NpcWeaponInfo | None]
+
+
+class NpcWeaponInfo(TypedDict):
+    aiming_shot_spread_penalty: NotRequired[SpreadPenalty | None]
+    build_up_rate: NotRequired[float | None]
+    bullet_damage: NotRequired[float | None]
+    bullet_gravity_scale: NotRequired[float | None]
+    bullet_handler_type: NotRequired[str | None]
+    bullet_inherit_shooter_velocity_scale: NotRequired[float | None]
+    bullet_lifetime: NotRequired[float | None]
+    bullet_radius: NotRequired[float | None]
+    bullet_radius_vs_world: NotRequired[float | None]
+    bullet_reflect_amount: NotRequired[float | None]
+    bullet_reflect_scale: NotRequired[float | None]
+    bullet_speed: NotRequired[float | None]
+    bullet_speed_curve: NotRequired[Any]
+    bullet_whiz_distance: NotRequired[float | None]
+    bullets: NotRequired[int | None]
+    bullets_per_second: NotRequired[float | None]
+    bullets_per_second_with_reload: NotRequired[float | None]
+    burst_shot_cooldown: NotRequired[float | None]
+    burst_shot_count: NotRequired[int | None]
+    can_zoom: NotRequired[bool | None]
+    clip_size: NotRequired[int | None]
+    crit_bonus_against_npcs: NotRequired[float | None]
+    crit_bonus_end: NotRequired[float | None]
+    crit_bonus_end_range: NotRequired[float | None]
+    crit_bonus_start: NotRequired[float | None]
+    crit_bonus_start_range: NotRequired[float | None]
+    cycle_time: NotRequired[float | None]
+    damage_falloff_bias: NotRequired[float | None]
+    damage_falloff_end_range: NotRequired[float | None]
+    damage_falloff_end_scale: NotRequired[float | None]
+    damage_falloff_start_range: NotRequired[float | None]
+    damage_falloff_start_scale: NotRequired[float | None]
+    damage_per_magazine: NotRequired[float | None]
+    damage_per_second: NotRequired[float | None]
+    damage_per_second_with_reload: NotRequired[float | None]
+    damage_per_shot: NotRequired[float | None]
+    horizontal_punch: NotRequired[float | None]
+    horizontal_recoil: NotRequired[HorizontalRecoil | None]
+    intra_burst_cycle_time: NotRequired[float | None]
+    is_semi_auto: NotRequired[bool | None]
+    low_ammo_indicator_threshold: NotRequired[float | None]
+    max_spin_cycle_time: NotRequired[float | None]
+    range: NotRequired[float | None]
+    recoil_recovery_delay_factor: NotRequired[float | None]
+    recoil_recovery_speed: NotRequired[float | None]
+    recoil_seed: NotRequired[float | None]
+    recoil_shot_index_recovery_time_factor: NotRequired[float | None]
+    recoil_speed: NotRequired[float | None]
+    recycle_time: NotRequired[float | None]
+    reload_duration: NotRequired[float | None]
+    reload_move_speed: NotRequired[float | None]
+    reload_single_bullets: NotRequired[bool | None]
+    reload_single_bullets_allow_cancel: NotRequired[bool | None]
+    reload_single_bullets_initial_delay: NotRequired[float | None]
+    scatter_yaw_scale: NotRequired[float | None]
+    semi_auto_cycle_rate: NotRequired[float | None]
+    shoot_move_speed_percent: NotRequired[float | None]
+    shoot_spread_penalty_decay: NotRequired[float | None]
+    shoot_spread_penalty_decay_delay: NotRequired[float | None]
+    shoot_spread_penalty_per_shot: NotRequired[float | None]
+    shooting_up_spread_penalty: NotRequired[float | None]
+    shots_per_second: NotRequired[float | None]
+    shots_per_second_with_reload: NotRequired[float | None]
+    spin_decay_rate: NotRequired[float | None]
+    spin_increase_rate: NotRequired[float | None]
+    spins_up: NotRequired[bool | None]
+    spread: NotRequired[float | None]
+    standing_shot_spread_penalty: NotRequired[SpreadPenalty | None]
+    standing_spread: NotRequired[float | None]
+    vertical_punch: NotRequired[float | None]
+    vertical_recoil: NotRequired[VerticalRecoil | None]
+    zoom_fov: NotRequired[float | None]
+    zoom_move_speed_percent: NotRequired[float | None]
 
 
 class ObjectiveParams(TypedDict):
@@ -2159,7 +2209,9 @@ class PlayerEntry(TypedDict):
     badge: NotRequired[int | None]
     """`rank` and `peak_rank` sorts only: the rank badge the progress in `value` falls in, `0` when the player has no ranked match in range. Omitted for every other sort. See more: <https://api.deadlock-api.com/v1/assets/ranks>"""
     badge_progress: NotRequired[int | None]
-    """`rank` and `peak_rank` sorts only: progress points into `badge`. A subrank spans 1000 points, the sixth of a tier 2000. `null` in Eternus, whose subranks are percentile cuts rather than point spans, and when the player has no ranked match in range."""
+    """`rank` and `peak_rank` sorts only: progress points into `badge`, out of `badge_progress_max`. In Eternus, whose subranks are percentile cuts rather than point spans, the points past the start of Eternus. `null` when the player has no ranked match in range."""
+    badge_progress_max: NotRequired[int | None]
+    """`rank` and `peak_rank` sorts only: the points the subrank of `badge` spans in that match's season (`sub_rank_xp` in <https://api.deadlock-api.com/v1/assets/ranked-seasons>). `null` in Eternus and when the player has no ranked match in range."""
     matches: int
     rank: int
     value: float
@@ -2348,6 +2400,20 @@ class PlayerPerformanceCurvePoint(TypedDict):
     """Standard deviation of `self_damage_avg` at this time point"""
 
 
+PlayerStatsMetrics: TypeAlias = "dict[str, MetricValues]"
+"""The metrics object: per metric, its distribution over single matches. The buff metrics (`permanent_buffs`, `permanent_buffs_per_min`, `first_permanent_buff_time_s`) are only present with `include_buff_metrics=true`."""
+
+
+class PlayerStatsMetricsBucket(TypedDict):
+    """One bucket's metrics: `bucket`, and per metric the same values as an unbucketed response."""
+    bucket: int
+    """The bucket's value: the hero id for `bucket=hero`."""
+
+
+PlayerStatsMetricsResponse: TypeAlias = "PlayerStatsMetrics | list[PlayerStatsMetricsBucket]"
+"""One metrics object without `bucket`, one per bucket with it."""
+
+
 class Rank(TypedDict):
     color: str
     images: RankImages
@@ -2413,6 +2479,18 @@ class RankImages(TypedDict):
     subrank6_webp: NotRequired[str | None]
 
 
+class RankInfo(TypedDict):
+    """One `m_vecRankInfo` entry of the game file (build 6857+), as listed there."""
+    badge_shields: NotRequired[int | None]
+    """Losses a player at a badge's first subrank with 0 rank points can take before dropping a badge (rank loss protection shields)."""
+    rank_end: NotRequired[int | None]
+    """Rank badge (tier * 10 + subrank) the entry stops at: it covers the ranks below it. In Beta Season 2, 91 (Phantom I) gives every rank below Phantom shields and Phantom and up none."""
+    sub_rank_shields: NotRequired[int | None]
+    """Losses a player can take before dropping a subrank (rank loss protection shields)."""
+    sub_rank_xp: NotRequired[list[int]]
+    """Rank points needed per subrank step, the last one being the step to the next badge (Beta Season 2: 1000 between subranks, 1500 from the final subrank)."""
+
+
 class RankResponse(TypedDict):
     badge: int
     """Rank badge, `tier * 10 + subrank`, including the progress the last ranked match awarded. Eternus subranks are percentile-based and refreshed daily by Valve, so within Eternus this is the badge the player entered their latest ranked match with. `0` when no recent ranked match reports a rank. See more: <https://api.deadlock-api.com/v1/assets/ranks>"""
@@ -2427,12 +2505,19 @@ class RankedSeason(TypedDict):
     base_win_loss_point_grant: NotRequired[int | None]
     """Base rank points granted per win / taken per loss (build 6701+)."""
     calibration_matches: int
+    calibration_max_rank: NotRequired[int | None]
+    """Highest rank badge (tier * 10 + subrank) placements put a player at (build 6857+). Valve's notes for Beta Season 2 (101, Ascendant I) allow up to Ascendant III for strong previous-season performance."""
     class_name: str
     intervals: list[SeasonInterval]
+    min_hero_unlock_points: NotRequired[int | None]
+    """Points a hero needs to count towards `min_hero_unlocks`: 2 per win, 1 per loss (build 6857+)."""
     min_hero_unlocks: int
-    min_hero_wins: int
+    min_hero_wins: NotRequired[int | None]
+    """Wins a hero needs to count towards `min_hero_unlocks`. Absent where the season counts hero points instead, see `min_hero_unlock_points`."""
     min_wins: int
     name: str
+    rank_info: NotRequired[list[RankInfo]]
+    """Rank progression settings (build 6857+)."""
     ranked_type: str
     valid_party_sizes: list[int]
 
@@ -2442,7 +2527,7 @@ class RawAbilityUpgrade(TypedDict):
 
 
 class RawAbilityUpgradePropertyUpgrade(TypedDict):
-    bonus: str
+    bonus: StringOrNumber
     fixed_corrupted_bonus: NotRequired[bool | None]
     """Corrupted item bonuses only (build 6711+)."""
     name: str
@@ -2683,7 +2768,7 @@ class StatusServices(TypedDict):
     clickhouse: bool
     """Whether Clickhouse is reachable."""
     postgres: bool
-    """Whether Postgres is reachable."""
+    """Whether the Postgres connection pool is open. No query is run, so this does not prove the server is reachable."""
     redis: bool
     """Whether Redis is reachable."""
 
@@ -2779,6 +2864,10 @@ class StreetBrawl(TypedDict):
     trooper_spawn_timer: list[float]
     ultimate_unlock_round: int
     zip_boost_cooldown_on_start: float
+
+
+StringOrNumber: TypeAlias = "str | float"
+"""A value the game files hold either as a string (`"14.5"`, `"-1m"`) or as a number."""
 
 
 class Subclass_BulletResistModifierSubclass(TypedDict):
@@ -2886,6 +2975,12 @@ class TableSchemaResponse(TypedDict):
     name: str
 
 
+class TableSchemaRow(TypedDict):
+    comment: NotRequired[str | None]
+    name: str
+    type: str
+
+
 class TableSize(TypedDict):
     data_compressed_bytes: NotRequired[int | None]
     """Compressed size of the table in bytes."""
@@ -2956,7 +3051,6 @@ class Upgrade(TypedDict):
     shopable: bool
     start_trained: NotRequired[bool | None]
     tooltip_sections: NotRequired[list[UpgradeTooltipSection] | None]
-    type: ItemType
     update_time: NotRequired[int | None]
     upgrades: NotRequired[list[RawAbilityUpgrade] | None]
     weapon_info: NotRequired[RawItemWeaponInfoInner | None]
@@ -3032,7 +3126,6 @@ class Weapon(TypedDict):
     name: str
     properties: NotRequired[dict[str, ItemProperty] | None]
     start_trained: NotRequired[bool | None]
-    type: ItemType
     update_time: NotRequired[int | None]
     use_custom_crosshair_settings: NotRequired[bool | None]
     weapon_info: NotRequired[WeaponInfo | None]
